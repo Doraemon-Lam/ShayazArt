@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import zh from '@i18n/zh.json';
+import { p } from '@utils/path';
 import { works, categories as workCategories } from '@data/works';
 
 const t = zh;
@@ -38,7 +39,7 @@ const filterCats = workCategories.map((c) => c.nameZh);
           <div class="masonry-item gallery-item" data-category={work.category}>
             <div class="overflow-hidden bg-gallery-card">
               <img
-                src={work.image}
+                src={p(work.image)}
                 alt={work.titleZh}
                 class="w-full h-auto object-cover transition-transform duration-500 ease-out hover:scale-105"
                 loading="lazy"

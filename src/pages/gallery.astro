@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import en from '@i18n/en.json';
+import { p } from '@utils/path';
 import { works, categories as workCategories } from '@data/works';
 
 const t = en;
@@ -47,7 +48,7 @@ const filterCats = workCategories.map((c) => c.name);
           >
             <div class="overflow-hidden bg-gallery-card">
               <img
-                src={work.image}
+                src={p(work.image)}
                 alt={work.title}
                 class="w-full h-auto object-cover transition-transform duration-500 ease-out hover:scale-105"
                 loading="lazy"
