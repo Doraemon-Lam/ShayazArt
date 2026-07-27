@@ -1,0 +1,121 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import zh from '@i18n/zh.json';
+import { p } from '@utils/path';
+
+const t = zh;
+
+const featuredWorks = [
+  { id: 1, title: '缥缈之梦', category: '插画', image: '/images/placeholder-1.jpg' },
+  { id: 2, title: '都市之夜', category: '概念艺术', image: '/images/placeholder-2.jpg' },
+  { id: 3, title: '森林低语', category: '插画', image: '/images/placeholder-3.jpg' },
+  { id: 4, title: '星光小夜曲', category: '角色设计', image: '/images/placeholder-4.jpg' },
+  { id: 5, title: '旅程伊始', category: '概念艺术', image: '/images/placeholder-5.jpg' },
+  { id: 6, title: '天籁和谐', category: '插画', image: '/images/placeholder-6.jpg' },
+];
+---
+
+<BaseLayout title={t.site.title} description={t.site.description} lang="zh" currentPath="/zh">
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-gallery-bg via-gallery-surface to-gallery-bg" />
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(201,168,76,0.08)_0%,_transparent_70%)]" />
+    
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-1/4 left-1/4 w-px h-32 bg-gradient-to-b from-transparent via-gallery-accent/20 to-transparent" />
+      <div class="absolute bottom-1/4 right-1/4 w-px h-48 bg-gradient-to-b from-transparent via-gallery-accent/15 to-transparent" />
+    </div>
+
+    <div class="relative z-10 text-center px-4 max-w-4xl mx-auto animate-fade-in">
+      <p class="text-gallery-accent text-sm md:text-base tracking-[0.2em] uppercase mb-6 font-medium">
+        {t.site.subtitle}
+      </p>
+      <h1 class="font-display text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-tight">
+        {t.home.hero_title}
+      </h1>
+      <p class="text-gallery-text-muted text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+        {t.home.hero_tagline}
+      </p>
+      <div class="flex items-center justify-center gap-4">
+        <a href={p('/zh/gallery')} class="btn-accent text-sm md:text-base">
+          {t.home.view_gallery}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a href={p('/zh/about')} class="btn-outline text-sm md:text-base">
+          {t.home.learn_more}
+        </a>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-gallery-text-muted">
+        <path d="M7 13l5 5 5-5M7 6l5 5 5-5" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- Featured Works -->
+  <section class="py-20 md:py-32">
+    <div class="page-container">
+      <div class="text-center mb-16">
+        <h2 class="section-title">{t.home.featured_works}</h2>
+        <div class="w-12 h-px bg-gallery-accent/50 mx-auto mt-4" />
+      </div>
+
+      <div class="gallery-grid">
+        {featuredWorks.map((work) => (
+          <a href={p('/zh/gallery')} class="gallery-card group">
+            <div class="aspect-[3/4] bg-gradient-to-br from-gallery-card via-gallery-surface to-gallery-border flex items-center justify-center">
+              <div class="text-center p-6">
+                <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-gallery-accent/10 flex items-center justify-center">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-gallery-accent">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <path d="M21 15l-5-5L5 21" />
+                  </svg>
+                </div>
+                <p class="text-gallery-text-muted text-xs">{work.title}</p>
+              </div>
+            </div>
+            <div class="gallery-card-overlay">
+              <div class="gallery-card-info">
+                <h3 class="text-white font-medium text-sm md:text-base">{work.title}</h3>
+                <p class="text-gallery-text-muted text-xs mt-1">{work.category}</p>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="text-center mt-12">
+        <a href={p('/zh/gallery')} class="btn-outline">
+          {t.home.view_gallery}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Preview -->
+  <section class="py-20 md:py-32 bg-gallery-surface/50">
+    <div class="page-container">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="section-title">{t.home.about_me}</h2>
+        <div class="w-12 h-px bg-gallery-accent/50 mx-auto mt-4 mb-8" />
+        <p class="text-gallery-text text-base md:text-lg leading-relaxed font-light">
+          {t.home.about_brief}
+        </p>
+        <a href={p('/zh/about')} class="btn-outline mt-8 inline-flex">
+          {t.home.learn_more}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,71 @@
+---
+import en from '@i18n/en.json';
+import zh from '@i18n/zh.json';
+import { p } from '@utils/path';
+
+export interface Props {
+  lang: 'en' | 'zh';
+}
+
+const { lang } = Astro.props;
+const t = lang === 'zh' ? zh : en;
+
+const socialLinks = [
+  {
+    name: 'Twitter / X',
+    url: 'https://twitter.com/yourhandle',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+  },
+  {
+    name: 'Instagram',
+    url: 'https://instagram.com/yourhandle',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`,
+  },
+  {
+    name: 'Pixiv',
+    url: 'https://pixiv.net/users/yourid',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.935 0A4.935 4.935 0 000 4.935v14.13A4.935 4.935 0 004.935 24h14.13A4.935 4.935 0 0024 19.065V4.935A4.935 4.935 0 0019.065 0zm7.322 4.852c2.46 0 4.486 1.919 4.486 4.338.02.926-.276 1.826-.843 2.544l3.299 3.299c.36.36.563.849.563 1.358v1.864a.431.431 0 01-.431.431h-1.864c-.51 0-.998-.203-1.358-.563l-3.024-3.024c-.339.128-.698.213-1.074.248l-.003.001v2.347a.431.431 0 01-.431.431H9.752a.431.431 0 01-.431-.431v-2.643c-2.007-.46-3.482-2.22-3.482-4.335 0-2.459 2.017-4.377 4.418-4.377zm-.007 1.528a2.784 2.784 0 00-2.779 2.79 2.785 2.785 0 002.78 2.79 2.785 2.785 0 002.78-2.79 2.783 2.783 0 00-2.78-2.79z"/></svg>`,
+  },
+  {
+    name: 'Bluesky',
+    url: 'https://bsky.app/profile/yourhandle',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87 1.045 7.823-2.025.953 3.07 2.81 7.215 7.823 2.025 4.557-5.073 1.082-6.497-2.83-7.078-.14-.018-.279-.034-.417-.056.14.017.28.036.417.056 2.67.296 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.204-.659-.299-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>`,
+  },
+];
+---
+
+<footer class="border-t border-gallery-border/50 bg-gallery-bg">
+  <div class="page-container py-12 md:py-16">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+      <!-- Brand -->
+      <div class="text-center md:text-left">
+        <a href={p('/')} class="font-display text-xl text-white hover:text-gallery-accent transition-colors">
+          Art Portfolio
+        </a>
+        <p class="text-gallery-text-muted text-sm mt-2">
+          {t.site.subtitle}
+        </p>
+      </div>
+
+      <!-- Social Links -->
+      <div class="flex items-center gap-4">
+        {socialLinks.map((link) => (
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gallery-text-muted hover:text-gallery-accent transition-colors duration-300 p-2"
+            aria-label={link.name}
+          >
+            <Fragment set:html={link.icon} />
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="mt-8 pt-8 border-t border-gallery-border/30 text-center text-gallery-text-muted text-sm">
+      <p>© {new Date().getFullYear()} Art Portfolio. {t.footer.copyright}</p>
+    </div>
+  </div>
+</footer>

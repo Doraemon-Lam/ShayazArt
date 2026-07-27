@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gallery-bg text-gallery-text font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-gallery-accent/30 text-white;
+  }
+
+  /* Custom scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gallery-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gallery-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gallery-text-muted;
+  }
+}
+
+@layer components {
+  .gallery-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl text-white mb-2;
+  }
+
+  .section-subtitle {
+    @apply text-gallery-text-muted text-sm md:text-base mb-8;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .card-hover:hover {
+    @apply transform-gpu -translate-y-1;
+  }
+
+  .gallery-card {
+    @apply relative overflow-hidden rounded-lg bg-gallery-card border border-gallery-border card-hover cursor-pointer;
+  }
+
+  .gallery-card img {
+    @apply w-full h-full object-cover transition-transform duration-500 ease-out;
+  }
+
+  .gallery-card:hover img {
+    @apply scale-105;
+  }
+
+  .gallery-card-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 transition-opacity duration-300;
+  }
+
+  .gallery-card:hover .gallery-card-overlay {
+    @apply opacity-100;
+  }
+
+  .gallery-card-info {
+    @apply absolute bottom-0 left-0 right-0 p-4 transform translate-y-4 transition-all duration-300;
+  }
+
+  .gallery-card:hover .gallery-card-info {
+    @apply translate-y-0;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-gallery-accent text-black font-medium rounded-lg hover:bg-gallery-accent-hover transition-all duration-300;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 border border-gallery-border text-gallery-text rounded-lg hover:border-gallery-accent hover:text-gallery-accent transition-all duration-300;
+  }
+
+  /* Lightbox */
+  .lightbox-overlay {
+    @apply fixed inset-0 z-50 bg-black/95 flex items-center justify-center opacity-0 invisible transition-all duration-300;
+  }
+
+  .lightbox-overlay.active {
+    @apply opacity-100 visible;
+  }
+
+  .lightbox-content {
+    @apply relative max-w-[90vw] max-h-[90vh] flex flex-col items-center;
+  }
+
+  .lightbox-image {
+    @apply max-w-full max-h-[85vh] object-contain rounded-lg;
+  }
+
+  .lightbox-caption {
+    @apply text-gallery-text text-sm mt-4 text-center;
+  }
+
+  /* Filter buttons */
+  .filter-btn {
+    @apply px-4 py-2 text-sm rounded-full border border-gallery-border text-gallery-text-muted hover:border-gallery-accent hover:text-gallery-accent transition-all duration-300;
+  }
+
+  .filter-btn.active {
+    @apply border-gallery-accent bg-gallery-accent/10 text-gallery-accent;
+  }
+
+  /* Navigation link underline animation */
+  .nav-link {
+    @apply relative text-gallery-text-muted hover:text-white transition-colors duration-300;
+  }
+
+  .nav-link::after {
+    @apply content-[''] absolute bottom-[-2px] left-0 w-0 h-[1px] bg-gallery-accent transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .nav-link.active {
+    @apply text-white;
+  }
+
+  .nav-link.active::after {
+    @apply w-full;
+  }
+
+  /* Masonry-like grid for gallery */
+  .masonry-grid {
+    @apply columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 md:gap-6 space-y-4 md:space-y-6;
+  }
+
+  .masonry-item {
+    @apply break-inside-avoid rounded-lg overflow-hidden bg-gallery-card border border-gallery-border card-hover cursor-pointer;
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "site": {
+    "title": "Art Portfolio",
+    "subtitle": "Illustration & Concept Art",
+    "description": "Personal art portfolio showcasing illustrations, concept art, and character designs"
+  },
+  "nav": {
+    "home": "Home",
+    "gallery": "Gallery",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "home": {
+    "hero_title": "Welcome to My World",
+    "hero_subtitle": "Illustrator & Concept Artist",
+    "hero_tagline": "Exploring stories through lines and colors",
+    "featured_works": "Featured Works",
+    "view_gallery": "View Gallery",
+    "about_me": "About Me",
+    "about_brief": "I'm an illustrator passionate about creating captivating characters and immersive worlds. Welcome to my creative space.",
+    "learn_more": "Learn More"
+  },
+  "gallery": {
+    "title": "Gallery",
+    "subtitle": "Explore my collection of illustrations and artworks",
+    "all": "All",
+    "no_results": "No works found in this category.",
+    "previous": "Previous",
+    "next": "Next",
+    "close": "Close"
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "Artist & Storyteller",
+    "bio_p1": "I am an illustrator and concept artist with a passion for visual storytelling. My work spans character design, environmental illustration, and sequential art.",
+    "bio_p2": "Influenced by both Eastern and Western art traditions, I strive to create pieces that resonate emotionally while telling compelling stories.",
+    "exhibition": "Exhibitions & Experience",
+    "tools": "Tools & Software",
+    "connect": "Let's Connect"
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "subtitle": "I'd love to hear from you",
+    "email_btn": "Send Email",
+    "follow_me": "Follow Me",
+    "commission_note": "Interested in commissions or collaboration? Feel free to reach out!"
+  },
+  "footer": {
+    "copyright": "All rights reserved.",
+    "made_with": "Made with"
+  },
+  "language": {
+    "en": "English",
+    "zh": "中文"
+  }
+}

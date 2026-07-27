@@ -1,0 +1,41 @@
+---
+import '@styles/global.css';
+import Navbar from '@components/Navbar.astro';
+import Footer from '@components/Footer.astro';
+
+export interface Props {
+  title: string;
+  description?: string;
+  lang?: 'en' | 'zh';
+  currentPath?: string;
+}
+
+const { title, description, lang = 'en', currentPath = '' } = Astro.props;
+const t = lang === 'zh' ? 'zh' : 'en';
+---
+
+<!DOCTYPE html>
+<html lang={lang} class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description || 'Personal art portfolio'} />
+    
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description || 'Personal art portfolio'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/images/og-default.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <title>{title} | Art Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="min-h-screen flex flex-col bg-gallery-bg">
+    <Navbar lang={t} currentPath={currentPath} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={t} />
+  </body>
+</html>

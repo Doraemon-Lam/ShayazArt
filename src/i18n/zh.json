@@ -1,0 +1,56 @@
+{
+  "site": {
+    "title": "作品画集",
+    "subtitle": "插画 & 概念设计",
+    "description": "个人作品展示网站 - 插画、概念设计与角色创作"
+  },
+  "nav": {
+    "home": "首页",
+    "gallery": "作品集",
+    "about": "关于",
+    "contact": "联系"
+  },
+  "home": {
+    "hero_title": "欢迎来到我的世界",
+    "hero_subtitle": "插画师 & 概念艺术家",
+    "hero_tagline": "用线条与色彩讲述故事",
+    "featured_works": "精选作品",
+    "view_gallery": "浏览全部",
+    "about_me": "关于我",
+    "about_brief": "我是一名插画师，热衷于创造有魅力的角色和沉浸式的世界。欢迎来到我的创作空间。",
+    "learn_more": "了解更多"
+  },
+  "gallery": {
+    "title": "作品集",
+    "subtitle": "浏览我的插画与艺术作品",
+    "all": "全部",
+    "no_results": "该分类下暂无作品。",
+    "previous": "上一张",
+    "next": "下一张",
+    "close": "关闭"
+  },
+  "about": {
+    "title": "关于我",
+    "subtitle": "艺术家 & 故事讲述者",
+    "bio_p1": "我是一名插画师兼概念艺术家，热衷于视觉叙事。我的作品涵盖角色设计、场景插画和连续艺术。",
+    "bio_p2": "受东西方艺术传统的影响，我努力创作能够引起情感共鸣并讲述动人故事的作品。",
+    "exhibition": "展览与经历",
+    "tools": "工具与软件",
+    "connect": "保持联系"
+  },
+  "contact": {
+    "title": "与我联系",
+    "subtitle": "期待听到你的声音",
+    "email_btn": "发送邮件",
+    "follow_me": "关注我",
+    "commission_note": "对约稿或合作感兴趣？欢迎随时联系！"
+  },
+  "footer": {
+    "copyright": "保留所有权利。",
+    "made_with": "用"
+  },
+  "language": {
+    "en": "English",
+    "zh": "中文"
+  }
+}
