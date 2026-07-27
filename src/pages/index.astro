@@ -2,18 +2,9 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import en from '@i18n/en.json';
 import { p } from '@utils/path';
+import { featuredWorks } from '@data/works';
 
 const t = en;
-
-// Placeholder featured works data
-const featuredWorks = [
-  { id: 1, title: 'Ethereal Dreams', category: ' Illustration', image: '/images/placeholder-1.jpg' },
-  { id: 2, title: 'Urban Nights', category: 'Concept Art', image: '/images/placeholder-2.jpg' },
-  { id: 3, title: 'Whispers of the Forest', category: 'Illustration', image: '/images/placeholder-3.jpg' },
-  { id: 4, title: 'Starlight Serenade', category: 'Character Design', image: '/images/placeholder-4.jpg' },
-  { id: 5, title: 'The Journey Begins', category: 'Concept Art', image: '/images/placeholder-5.jpg' },
-  { id: 6, title: 'Celestial Harmony', category: 'Illustration', image: '/images/placeholder-6.jpg' },
-];
 ---
 
 <BaseLayout title={t.site.title} description={t.site.description} currentPath="/">
@@ -71,18 +62,13 @@ const featuredWorks = [
       <div class="gallery-grid">
         {featuredWorks.map((work) => (
           <a href={p('/gallery')} class="gallery-card group">
-            <!-- Placeholder gradient (replace with actual images) -->
-            <div class="aspect-[3/4] bg-gradient-to-br from-gallery-card via-gallery-surface to-gallery-border flex items-center justify-center">
-              <div class="text-center p-6">
-                <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-gallery-accent/10 flex items-center justify-center">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-gallery-accent">
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <path d="M21 15l-5-5L5 21" />
-                  </svg>
-                </div>
-                <p class="text-gallery-text-muted text-xs">{work.title}</p>
-              </div>
+            <div class="aspect-[3/4] overflow-hidden bg-gallery-card">
+              <img
+                src={work.image}
+                alt={work.title}
+                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                loading="lazy"
+              />
             </div>
             <div class="gallery-card-overlay">
               <div class="gallery-card-info">

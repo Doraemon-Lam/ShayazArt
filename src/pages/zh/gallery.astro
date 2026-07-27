@@ -1,16 +1,11 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import zh from '@i18n/zh.json';
+import { works, categories as workCategories } from '@data/works';
 
 const t = zh;
 
-const categories = ['全部', '插画', '概念艺术', '角色设计', '速写'];
-const placeholderWorks = Array.from({ length: 16 }, (_, i) => ({
-  id: i + 1,
-  title: `作品 ${i + 1}`,
-  category: categories[1 + (i % 4)],
-  aspect: i % 3 === 0 ? 'aspect-[3/4]' : i % 3 === 1 ? 'aspect-[4/5]' : 'aspect-[1/1]',
-}));
+const filterCats = workCategories.map((c) => c.nameZh);
 ---
 
 <BaseLayout title={t.gallery.title} description={t.gallery.subtitle} lang="zh" currentPath="/zh/gallery">
@@ -27,8 +22,8 @@ const placeholderWorks = Array.from({ length: 16 }, (_, i) => ({
   <section class="pb-8">
     <div class="page-container">
       <div class="flex flex-wrap items-center justify-center gap-3" id="filter-bar">
-        {categories.map((cat) => (
-          <button class:list={['filter-btn', { active: cat === '全部' }]} data-filter={cat}>
+        {filterCats.map((cat, i) => (
+          <button class:list={['filter-btn', { active: cat === '全部' }]} data-filter={workCategories[i].name}>
             {cat}
           </button>
         ))}
@@ -39,25 +34,20 @@ const placeholderWorks = Array.from({ length: 16 }, (_, i) => ({
   <section class="pb-20 md:pb-32">
     <div class="page-container">
       <div class="masonry-grid" id="gallery-grid">
-        {placeholderWorks.map((work) => (
+        {works.map((work) => (
           <div class="masonry-item gallery-item" data-category={work.category}>
-            <div class={`${work.aspect} bg-gradient-to-br from-gallery-card via-gallery-surface to-gallery-border flex items-center justify-center`}>
-              <div class="text-center p-6">
-                <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-gallery-accent/10 flex items-center justify-center">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-gallery-accent">
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <path d="M21 15l-5-5L5 21" />
-                  </svg>
-                </div>
-                <p class="text-gallery-text-muted text-xs mb-1">{work.title}</p>
-                <p class="text-gallery-accent text-[10px] uppercase tracking-wider">{work.category}</p>
-              </div>
+            <div class="overflow-hidden bg-gallery-card">
+              <img
+                src={work.image}
+                alt={work.titleZh}
+                class="w-full h-auto object-cover transition-transform duration-500 ease-out hover:scale-105"
+                loading="lazy"
+              />
             </div>
             <div class="absolute inset-0 bg-black/60 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-              <div class="text-center transform translate-y-4 hover:translate-y-0 transition-transform duration-300">
-                <p class="text-white font-medium text-sm">{work.title}</p>
-                <p class="text-gallery-accent text-xs mt-1">{work.category}</p>
+              <div class="text-center transform translate-y-4 hover:translate-y-0 transition-transform duration-300 p-4">
+                <p class="text-white font-medium text-sm">{work.titleZh}</p>
+                <p class="text-gallery-accent text-xs mt-1">{work.categoryZh}</p>
               </div>
             </div>
           </div>
@@ -86,7 +76,7 @@ const placeholderWorks = Array.from({ length: 16 }, (_, i) => ({
 
       galleryItems.forEach((item) => {
         const category = item.dataset.category;
-        if (filter === '全部' || category === filter) {
+        if (filter === 'All' || category === filter) {
           item.style.display = 'block';
           visibleCount++;
         } else {
