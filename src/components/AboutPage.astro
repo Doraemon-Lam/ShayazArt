@@ -1,0 +1,53 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import en from '@i18n/en.json';
+import zh from '@i18n/zh.json';
+import { p } from '@utils/path';
+import { artistProfile } from '@data/profile';
+
+export interface Props { lang?: 'en' | 'zh'; }
+const { lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+const t = isZh ? zh : en;
+const contactPath = p(isZh ? '/zh/contact' : '/contact');
+---
+
+<BaseLayout title={t.about.title} description={t.about.bio_p1} lang={lang} currentPath={isZh ? '/zh/about' : '/about'}>
+  <section class="pt-32 pb-20 md:pt-40 md:pb-28">
+    <div class="page-container">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-[.78fr_1.22fr] gap-10 md:gap-16 items-center">
+        <figure class="relative max-w-sm mx-auto">
+          <div class="absolute -inset-5 rounded-[2.5rem] bg-gallery-pink/55 rotate-3" aria-hidden="true"></div>
+          <img src={p('/images/miku-heart.jpg')} alt="" class="relative w-full aspect-[3/4] object-cover rounded-[2rem] border-[8px] border-white shadow-[0_22px_55px_rgba(104,75,75,0.15)] -rotate-2" />
+          <figcaption class="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-gallery-yellow px-5 py-2 rounded-full text-sm font-extrabold text-gallery-text shadow-sm">
+            {artistProfile.title} ✦
+          </figcaption>
+        </figure>
+
+        <div class="text-center md:text-left">
+          <span class="eyebrow">{t.about.subtitle}</span>
+          <h1 class="font-display text-4xl md:text-6xl font-extrabold text-gallery-text mt-6 mb-6">{t.about.title}</h1>
+          <div class="space-y-4 text-gallery-text-muted text-base md:text-lg leading-relaxed">
+            <p>
+              {isZh
+                ? '我是 Shayaz，一名专注于同人创作、原创角色与角色设计的数字艺术家。'
+                : 'I’m Shayaz, a digital artist focused on fanart, original characters, and character design.'}
+            </p>
+            <p>
+              {isZh
+                ? '我喜欢用明亮的色彩、柔软的情绪和角色小故事，创造让人想多停留一会儿的画面。'
+                : 'I love bright colors, soft emotions, and small character stories that invite you to stay a little longer.'}
+            </p>
+          </div>
+          <div class="flex flex-wrap justify-center md:justify-start gap-2.5 mt-7">
+            {artistProfile.specialties.map((item) => <span class="work-tag">{item}</span>)}
+            <span class="work-tag ai-tag">{artistProfile.aiPolicy}</span>
+          </div>
+          <a href={contactPath} class="btn-accent mt-9">
+            {isZh ? '查看约稿与联系方式' : 'Commissions & contact'} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

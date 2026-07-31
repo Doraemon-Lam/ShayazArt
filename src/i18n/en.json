@@ -1,7 +1,7 @@
 {
   "site": {
-    "title": "Art Portfolio",
-    "subtitle": "Illustration & Concept Art",
+    "title": "Shayaz Art",
+    "subtitle": "Illustration, characters & little daydreams",
     "description": "Personal art portfolio showcasing illustrations, concept art, and character designs"
   },
   "nav": {
@@ -11,9 +11,9 @@
     "contact": "Contact"
   },
   "home": {
-    "hero_title": "Welcome to My World",
+    "hero_title": "Little worlds, drawn with joy",
     "hero_subtitle": "Illustrator & Concept Artist",
-    "hero_tagline": "Exploring stories through lines and colors",
+    "hero_tagline": "Warm-hearted illustrations, colorful characters, and a pocketful of daydreams.",
     "featured_works": "Featured Works",
     "view_gallery": "View Gallery",
     "about_me": "About Me",

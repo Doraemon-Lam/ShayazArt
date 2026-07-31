@@ -1,0 +1,64 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import en from '@i18n/en.json';
+import zh from '@i18n/zh.json';
+import { artistProfile, socialLinks } from '@data/profile';
+import BrandIcon from '@components/BrandIcon.astro';
+
+export interface Props { lang?: 'en' | 'zh'; }
+const { lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+const t = isZh ? zh : en;
+const vgen = socialLinks[0];
+const otherLinks = socialLinks.slice(1);
+---
+
+<BaseLayout title={t.contact.title} description={t.contact.subtitle} lang={lang} currentPath={isZh ? '/zh/contact' : '/contact'}>
+  <section class="pt-32 pb-14 md:pt-40 md:pb-18">
+    <div class="page-container text-center">
+      <span class="eyebrow">{artistProfile.title}</span>
+      <h1 class="font-display text-4xl md:text-6xl font-extrabold text-gallery-text mt-6 mb-4">{t.contact.title}</h1>
+      <p class="text-gallery-text-muted text-base md:text-lg max-w-xl mx-auto">
+        {isZh ? '约稿、合作与作品更新，都可以从这里找到我。' : 'Commissions, collaborations, and new artwork — find me here.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-20 md:pb-32">
+    <div class="page-container">
+      <div class="max-w-4xl mx-auto grid lg:grid-cols-[1.08fr_.92fr] gap-6">
+        <div class="commission-card">
+          <span class="inline-flex px-3 py-1.5 rounded-full bg-white/75 text-xs font-extrabold text-gallery-accent">
+            {isZh ? '约稿开放中' : 'COMMISSIONS OPEN'}
+          </span>
+          <h2 class="font-display text-3xl md:text-4xl font-extrabold text-gallery-text mt-6">
+            {isZh ? '通过 VGen 向我发起约稿' : 'Commission me on VGen'}
+          </h2>
+          <p class="text-gallery-text-muted mt-4 leading-relaxed">
+            {isZh ? '同人作品、OC 与角色设计均可沟通。委托流程和当前档期请以 VGen 页面为准。' : 'Available for fanart, original characters, and character design. See VGen for the current queue and full commission details.'}
+          </p>
+          <a href={vgen.url} target="_blank" rel="noopener noreferrer" class="btn-accent mt-8">
+            <BrandIcon brand="VGen" size="sm" />
+            {isZh ? '前往 VGen' : 'Open VGen'} <span aria-hidden="true">↗</span>
+          </a>
+          <p class="mt-7 text-sm font-extrabold text-gallery-text">{artistProfile.aiPolicy}</p>
+        </div>
+
+        <div class="space-y-3">
+          {otherLinks.map((link) => (
+            <a href={link.url} target="_blank" rel="noopener noreferrer" class="profile-link">
+              <span class="flex items-center gap-4">
+                <BrandIcon brand={link.name} />
+                <span>
+                  <strong class="block text-gallery-text">{link.name}</strong>
+                  <small class="text-gallery-text-muted">{link.handle}</small>
+                </span>
+              </span>
+              <span class="text-gallery-accent font-bold" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

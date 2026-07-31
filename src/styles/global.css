@@ -1,158 +1,167 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Nunito:wght@400;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+:root {
+  --ink: #513f43;
+  --muted: #8c747a;
+  --coral: #f48478;
+}
 
+@layer base {
+  html { scroll-behavior: smooth; }
   body {
     @apply bg-gallery-bg text-gallery-text font-sans antialiased;
+    background-image:
+      radial-gradient(circle at 8% 10%, rgba(255, 217, 227, .34), transparent 24rem),
+      radial-gradient(circle at 95% 28%, rgba(191, 228, 238, .26), transparent 26rem);
   }
-
-  ::selection {
-    @apply bg-gallery-accent/30 text-white;
-  }
-
-  /* Custom scrollbar for dark theme */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    @apply bg-gallery-bg;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    @apply bg-gallery-border rounded-full;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-gallery-text-muted;
-  }
+  ::selection { @apply bg-gallery-pink text-gallery-text; }
+  :focus-visible { outline: 3px solid rgba(244, 132, 120, .42); outline-offset: 3px; }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { @apply bg-gallery-bg; }
+  ::-webkit-scrollbar-thumb { @apply bg-gallery-peach rounded-full border-2 border-gallery-bg; }
 }
 
 @layer components {
-  .gallery-grid {
-    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6;
-  }
+  .page-container { @apply max-w-7xl mx-auto px-5 sm:px-7 lg:px-10; }
 
-  .page-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  .brand-mark {
+    @apply inline-flex items-center gap-2 font-display text-xl md:text-2xl font-extrabold text-gallery-text transition-colors;
   }
-
-  .section-title {
-    @apply font-display text-3xl md:text-4xl text-white mb-2;
+  .brand-mark:hover { @apply text-gallery-accent; }
+  .brand-dot { @apply grid place-items-center w-8 h-8 rounded-full bg-gallery-pink text-gallery-accent text-sm shadow-sm; }
+  .language-pill {
+    @apply items-center justify-center px-3 py-1.5 rounded-full bg-white border border-gallery-border text-xs font-bold text-gallery-text-muted shadow-sm transition-all;
   }
+  .language-pill:hover { @apply -translate-y-0.5 border-gallery-accent text-gallery-accent; }
+  .menu-button { @apply md:hidden grid place-items-center w-10 h-10 rounded-full bg-white border border-gallery-border text-gallery-text text-lg shadow-sm; }
 
-  .section-subtitle {
-    @apply text-gallery-text-muted text-sm md:text-base mb-8;
+  .section-title { @apply font-display text-3xl md:text-5xl font-extrabold text-gallery-text mb-3; }
+  .section-subtitle { @apply text-gallery-text-muted text-sm md:text-base mb-8; }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 border border-gallery-border text-gallery-accent text-xs md:text-sm font-extrabold tracking-widest uppercase shadow-sm;
   }
+  .eyebrow::before { content: '✦'; }
 
-  .card-hover {
-    @apply transition-all duration-300 ease-out;
-  }
-
-  .card-hover:hover {
-    @apply transform-gpu -translate-y-1;
-  }
-
+  .card-hover { @apply transition-all duration-300 ease-out; }
+  .card-hover:hover { @apply transform-gpu -translate-y-1.5; }
+  .gallery-grid { @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-7; }
   .gallery-card {
-    @apply relative overflow-hidden rounded-lg bg-gallery-card border border-gallery-border card-hover cursor-pointer;
+    @apply relative overflow-hidden rounded-[1.75rem] bg-gallery-card border-[6px] border-white shadow-[0_16px_40px_rgba(104,75,75,0.10)] card-hover cursor-pointer;
   }
-
-  .gallery-card img {
-    @apply w-full h-full object-cover transition-transform duration-500 ease-out;
-  }
-
-  .gallery-card:hover img {
-    @apply scale-105;
-  }
-
+  .gallery-card:hover { @apply shadow-[0_22px_50px_rgba(244,132,120,0.20)]; }
+  .gallery-card img { @apply w-full h-full object-cover transition-transform duration-500 ease-out; }
+  .gallery-card:hover img { @apply scale-105; }
   .gallery-card-overlay {
-    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 transition-opacity duration-300;
+    @apply absolute inset-0 bg-gradient-to-t from-[#5b4348]/90 via-[#5b4348]/10 to-transparent opacity-0 transition-opacity duration-300;
   }
-
-  .gallery-card:hover .gallery-card-overlay {
-    @apply opacity-100;
-  }
-
-  .gallery-card-info {
-    @apply absolute bottom-0 left-0 right-0 p-4 transform translate-y-4 transition-all duration-300;
-  }
-
-  .gallery-card:hover .gallery-card-info {
-    @apply translate-y-0;
-  }
+  .gallery-card:hover .gallery-card-overlay { @apply opacity-100; }
+  .gallery-card-info { @apply absolute bottom-0 left-0 right-0 p-5 translate-y-3 transition-all duration-300; }
+  .gallery-card:hover .gallery-card-info { @apply translate-y-0; }
 
   .btn-accent {
-    @apply inline-flex items-center gap-2 px-6 py-3 bg-gallery-accent text-black font-medium rounded-lg hover:bg-gallery-accent-hover transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gallery-accent text-[#fff] font-extrabold rounded-full shadow-[0_8px_0_#d85f58] hover:bg-gallery-accent-hover hover:-translate-y-0.5 hover:shadow-[0_10px_0_#d85f58] active:translate-y-1 active:shadow-[0_4px_0_#d85f58] transition-all duration-200;
   }
-
   .btn-outline {
-    @apply inline-flex items-center gap-2 px-6 py-3 border border-gallery-border text-gallery-text rounded-lg hover:border-gallery-accent hover:text-gallery-accent transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white border-2 border-gallery-border text-gallery-text font-extrabold rounded-full shadow-sm hover:border-gallery-accent hover:text-gallery-accent hover:-translate-y-0.5 transition-all duration-200;
   }
 
-  /* Lightbox */
-  .lightbox-overlay {
-    @apply fixed inset-0 z-50 bg-black/95 flex items-center justify-center opacity-0 invisible transition-all duration-300;
-  }
-
-  .lightbox-overlay.active {
-    @apply opacity-100 visible;
-  }
-
-  .lightbox-content {
-    @apply relative max-w-[90vw] max-h-[90vh] flex flex-col items-center;
-  }
-
-  .lightbox-image {
-    @apply max-w-full max-h-[85vh] object-contain rounded-lg;
-  }
-
-  .lightbox-caption {
-    @apply text-gallery-text text-sm mt-4 text-center;
-  }
-
-  /* Filter buttons */
   .filter-btn {
-    @apply px-4 py-2 text-sm rounded-full border border-gallery-border text-gallery-text-muted hover:border-gallery-accent hover:text-gallery-accent transition-all duration-300;
+    @apply px-5 py-2.5 text-sm font-bold rounded-full bg-white border border-gallery-border text-gallery-text-muted shadow-sm hover:border-gallery-accent hover:text-gallery-accent hover:-translate-y-0.5 transition-all duration-200;
   }
-
-  .filter-btn.active {
-    @apply border-gallery-accent bg-gallery-accent/10 text-gallery-accent;
+  .filter-btn.active { @apply border-gallery-accent bg-gallery-accent text-[#fff] shadow-[0_5px_0_#d85f58]; }
+  .filter-panel {
+    @apply max-w-5xl mx-auto p-5 md:p-6 rounded-[2rem] bg-white/80 border border-gallery-border shadow-[0_14px_36px_rgba(104,75,75,0.07)] backdrop-blur-sm;
   }
-
-  /* Navigation link underline animation */
-  .nav-link {
-    @apply relative text-gallery-text-muted hover:text-white transition-colors duration-300;
+  .filter-row { @apply flex flex-col md:flex-row md:items-center gap-3 md:gap-5; }
+  .filter-row + .filter-row { @apply mt-5 pt-5 border-t border-gallery-border/70; }
+  .filter-label { @apply w-16 shrink-0 text-xs font-extrabold uppercase tracking-widest text-gallery-text-muted; }
+  .work-tag {
+    @apply inline-flex items-center px-3 py-1.5 rounded-full bg-gallery-pink/60 text-[11px] font-extrabold text-gallery-text;
   }
-
+  .ai-tag { @apply bg-gallery-yellow; }
+  .nav-link { @apply relative text-gallery-text-muted hover:text-gallery-accent transition-colors duration-200; }
   .nav-link::after {
-    @apply content-[''] absolute bottom-[-2px] left-0 w-0 h-[1px] bg-gallery-accent transition-all duration-300;
+    @apply content-[''] absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-1 rounded-full bg-gallery-accent transition-all duration-200;
   }
+  .nav-link:hover::after, .nav-link.active::after { @apply w-5; }
+  .nav-link.active { @apply text-gallery-text; }
 
-  .nav-link:hover::after {
-    @apply w-full;
-  }
-
-  .nav-link.active {
-    @apply text-white;
-  }
-
-  .nav-link.active::after {
-    @apply w-full;
-  }
-
-  /* Masonry-like grid for gallery */
-  .masonry-grid {
-    @apply columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 md:gap-6 space-y-4 md:space-y-6;
-  }
-
+  .masonry-grid { @apply columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-5 md:gap-7 space-y-5 md:space-y-7; }
   .masonry-item {
-    @apply break-inside-avoid rounded-lg overflow-hidden bg-gallery-card border border-gallery-border card-hover cursor-pointer;
+    @apply relative w-full break-inside-avoid rounded-[1.5rem] overflow-hidden bg-white border-[6px] border-white shadow-[0_14px_35px_rgba(104,75,75,0.10)] card-hover cursor-pointer;
   }
+  .social-button {
+    @apply grid place-items-center w-10 h-10 rounded-full bg-white border border-gallery-border text-gallery-text-muted hover:text-gallery-accent hover:border-gallery-accent hover:-translate-y-1 shadow-sm transition-all duration-200;
+  }
+  .brand-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    background: var(--brand-color);
+    @apply inline-flex shrink-0 items-center justify-center rounded-xl overflow-hidden shadow-sm;
+  }
+  .brand-icon svg { @apply w-5 h-5 fill-white; }
+  .brand-icon img { @apply w-full h-full object-contain; }
+  .brand-icon-sm { width: 1.65rem; height: 1.65rem; @apply rounded-lg; }
+  .brand-icon-sm svg { @apply w-3.5 h-3.5; }
+  .commission-card {
+    @apply relative overflow-hidden rounded-[2rem] bg-gallery-surface border border-gallery-border p-7 md:p-10 shadow-[0_18px_45px_rgba(104,75,75,0.09)];
+  }
+  .commission-card::after {
+    content: '✦';
+    @apply absolute -right-3 -bottom-8 text-[8rem] leading-none text-gallery-peach/45 rotate-12 pointer-events-none;
+  }
+  .profile-link {
+    @apply flex items-center justify-between gap-4 p-5 rounded-[1.4rem] bg-white border border-gallery-border shadow-sm hover:border-gallery-accent hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(244,132,120,0.12)] transition-all duration-200;
+  }
+  .work-dialog {
+    width: min(94vw, 1180px);
+    max-width: none;
+    max-height: 94vh;
+    @apply p-0 border-0 rounded-[2rem] bg-transparent overflow-auto;
+  }
+  .work-dialog::backdrop { background: rgba(55, 39, 43, .72); backdrop-filter: blur(10px); }
+  .work-detail {
+    @apply bg-gallery-bg border border-white/80 rounded-[2rem] overflow-hidden shadow-[0_30px_90px_rgba(25,16,18,0.30)];
+  }
+  .work-detail-side { @apply md:grid md:grid-cols-[minmax(0,1.1fr)_minmax(320px,.9fr)] md:items-stretch; }
+  .work-detail-landscape { @apply flex flex-col; }
+  .work-detail-image { @apply bg-gallery-surface flex items-center justify-center min-h-0; }
+  .work-detail-image img { @apply block w-full h-full object-contain; }
+  .work-detail-side .work-detail-image img { max-height: 88vh; }
+  .work-detail-landscape .work-detail-image img { max-height: 68vh; }
+  .work-post { @apply relative p-6 md:p-9 bg-gallery-bg; }
+  .work-caption { @apply mt-5 text-base md:text-lg leading-relaxed text-gallery-text; }
+  .dialog-close {
+    @apply absolute top-5 right-5 grid place-items-center w-10 h-10 rounded-full bg-white border border-gallery-border text-2xl leading-none text-gallery-text-muted hover:text-gallery-accent hover:border-gallery-accent transition-colors;
+  }
+}
+
+.text-white { color: var(--ink); }
+.gallery-card-info .text-white,
+.masonry-item .text-white,
+.btn-accent.text-white,
+.filter-btn.active { color: #fff; }
+.bg-gallery-surface\/50 { background-color: rgba(255, 240, 232, .62); }
+main .bg-gallery-card.border {
+  border-radius: 1.5rem;
+  box-shadow: 0 14px 36px rgba(104, 75, 75, .08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .work-dialog { width: 96vw; max-height: 96vh; border-radius: 1.5rem; }
+  .work-detail { border-radius: 1.5rem; }
+  .work-detail-image img { max-height: 68vh !important; }
 }

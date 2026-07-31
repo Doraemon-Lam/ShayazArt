@@ -2,7 +2,7 @@
   "name": "personal-portfolio",
   "type": "module",
   "version": "1.0.0",
-  "description": "Personal art portfolio website - Dark gallery theme",
+  "description": "Shayaz Art portfolio - warm, bright illustration gallery",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -10,7 +10,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^5.0.0"
+    "astro": "^5.0.0",
+    "simple-icons": "^16.27.1"
   },
   "devDependencies": {
     "@astrojs/tailwind": "^6.0.0",

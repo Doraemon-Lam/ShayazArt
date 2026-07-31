@@ -1,0 +1,29 @@
+---
+import { siPixiv, siKofi, siX, siBluesky } from 'simple-icons';
+import { p } from '@utils/path';
+
+export interface Props {
+  brand: 'VGen' | 'Pixiv' | 'Ko-fi' | 'X' | 'Bluesky';
+  size?: 'sm' | 'md';
+}
+
+const { brand, size = 'md' } = Astro.props;
+const icons = {
+  Pixiv: siPixiv,
+  'Ko-fi': siKofi,
+  X: siX,
+  Bluesky: siBluesky,
+};
+const icon = brand === 'VGen' ? null : icons[brand];
+const color = brand === 'VGen' ? '#111218' : `#${icon?.hex}`;
+---
+
+<span class:list={['brand-icon', size === 'sm' && 'brand-icon-sm']} style={`--brand-color: ${color}`} aria-hidden="true">
+  {brand === 'VGen' ? (
+    <img src={p('/icons/vgen.png')} alt="" />
+  ) : icon ? (
+    <svg viewBox="0 0 24 24" role="presentation">
+      <path d={icon.path}></path>
+    </svg>
+  ) : null}
+</span>
