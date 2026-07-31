@@ -2,6 +2,7 @@
 import '@styles/global.css';
 import Navbar from '@components/Navbar.astro';
 import Footer from '@components/Footer.astro';
+import { p } from '@utils/path';
 
 export interface Props {
   title: string;
@@ -15,7 +16,7 @@ const t = lang === 'zh' ? 'zh' : 'en';
 ---
 
 <!DOCTYPE html>
-<html lang={lang} class="dark">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,13 +26,13 @@ const t = lang === 'zh' ? 'zh' : 'en';
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description || 'Personal art portfolio'} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/images/og-default.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#fffaf4" />
     
-    <title>{title} | Art Portfolio</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} | Shayaz Art</title>
+    <link rel="icon" type="image/svg+xml" href={p('/favicon.svg')} />
   </head>
-  <body class="min-h-screen flex flex-col bg-gallery-bg">
+  <body class="min-h-screen flex flex-col bg-gallery-bg overflow-x-hidden">
     <Navbar lang={t} currentPath={currentPath} />
     <main class="flex-1">
       <slot />

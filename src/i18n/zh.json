@@ -1,7 +1,7 @@
 {
   "site": {
-    "title": "作品画集",
-    "subtitle": "插画 & 概念设计",
+    "title": "Shayaz Art",
+    "subtitle": "插画、角色与小小幻想",
     "description": "个人作品展示网站 - 插画、概念设计与角色创作"
   },
   "nav": {
@@ -11,9 +11,9 @@
     "contact": "联系"
   },
   "home": {
-    "hero_title": "欢迎来到我的世界",
+    "hero_title": "把可爱的灵感画成小宇宙",
     "hero_subtitle": "插画师 & 概念艺术家",
-    "hero_tagline": "用线条与色彩讲述故事",
+    "hero_tagline": "收藏暖暖的插画、缤纷的角色，以及口袋里的小小幻想。",
     "featured_works": "精选作品",
     "view_gallery": "浏览全部",
     "about_me": "关于我",

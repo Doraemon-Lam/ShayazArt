@@ -1,0 +1,156 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import en from '@i18n/en.json';
+import zh from '@i18n/zh.json';
+import { p } from '@utils/path';
+import { works, workTypes } from '@data/works';
+
+export interface Props { lang?: 'en' | 'zh'; }
+const { lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+const t = isZh ? zh : en;
+---
+
+<BaseLayout title={t.gallery.title} description={t.gallery.subtitle} lang={lang} currentPath={isZh ? '/zh/gallery' : '/gallery'}>
+  <section class="pt-32 pb-12 md:pt-40 md:pb-16">
+    <div class="page-container text-center">
+      <span class="eyebrow">{isZh ? '40 件作品 · 3 种创作方向' : '40 works · 3 creative directions'}</span>
+      <h1 class="font-display text-4xl md:text-6xl font-extrabold text-gallery-text mt-6 mb-4">{t.gallery.title}</h1>
+      <p class="text-gallery-text-muted text-base md:text-lg max-w-2xl mx-auto">
+        {isZh ? '从同人创作、OC 角色设计，到轻松随性的涂鸦与速写。' : 'Fanart, original characters, design sheets, and loose everyday sketches.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-10">
+    <div class="page-container">
+      <div class="filter-panel">
+        <div class="filter-row" aria-label={isZh ? '按内容类型筛选' : 'Filter by work type'}>
+          <span class="filter-label">{isZh ? '内容' : 'Type'}</span>
+          <div class="flex flex-wrap gap-2.5">
+            {workTypes.map((item) => (
+              <button class:list={['filter-btn type-filter', { active: item.value === 'All' }]} data-type={item.value}>
+                {isZh ? item.nameZh : item.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <p id="result-count" class="text-center text-sm text-gallery-text-muted mt-5" aria-live="polite">
+        {isZh ? `显示全部 ${works.length} 件作品` : `Showing all ${works.length} works`}
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-20 md:pb-32">
+    <div class="page-container">
+      <div class="masonry-grid" id="gallery-grid">
+        {works.map((work) => (
+          <button
+            type="button"
+            class="masonry-item gallery-item group"
+            data-type={work.type}
+            data-work-open={`work-${work.id}`}
+            aria-label={isZh ? `查看作品：${work.titleZh}` : `View artwork: ${work.title}`}
+          >
+            <div class="overflow-hidden bg-gallery-surface">
+              <img
+                src={p(work.image)}
+                alt={isZh ? work.titleZh : work.title}
+                class="w-full h-auto object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-4 bg-white text-left">
+              <h2 class="font-bold text-gallery-text leading-snug">{isZh ? work.titleZh : work.title}</h2>
+              <div class="flex flex-wrap gap-2 mt-2.5">
+                <span class="work-tag">{isZh ? work.typeZh : work.type}</span>
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <div id="empty-state" class="hidden text-center py-20">
+        <div class="text-4xl mb-4" aria-hidden="true">✿</div>
+        <p class="font-display text-xl font-bold text-gallery-text">{isZh ? '这个组合暂时没有作品' : 'No works in this combination yet'}</p>
+        <p class="text-gallery-text-muted text-sm mt-2">{isZh ? '试试切换内容或版式筛选。' : 'Try another type or format filter.'}</p>
+      </div>
+    </div>
+  </section>
+
+  {works.map((work) => (
+    <dialog id={`work-${work.id}`} class="work-dialog">
+      <div class:list={['work-detail', work.format === 'Landscape' ? 'work-detail-landscape' : 'work-detail-side']}>
+        <div class="work-detail-image">
+          <img src={p(work.image)} alt={isZh ? work.titleZh : work.title} />
+        </div>
+        <article class="work-post">
+          <button type="button" class="dialog-close" data-dialog-close aria-label={isZh ? '关闭作品详情' : 'Close artwork detail'}>×</button>
+          <header class="flex items-center gap-3 pr-10">
+            <span class="brand-dot shrink-0" aria-hidden="true">✿</span>
+            <div>
+              <strong class="block text-gallery-text leading-tight">Shayaz Art</strong>
+              <span class="text-sm text-gallery-text-muted">@shayazart</span>
+            </div>
+          </header>
+          <h2 class="font-display text-2xl md:text-3xl font-extrabold text-gallery-text mt-7">
+            {isZh ? work.titleZh : work.title}
+          </h2>
+          <p class="work-caption">{isZh ? work.captionZh : work.caption}</p>
+          <footer class="mt-7 pt-5 border-t border-gallery-border/70 flex items-center justify-between gap-4">
+            <span class="work-tag">{isZh ? work.typeZh : work.type}</span>
+            <span class="text-xs text-gallery-text-muted">{isZh ? 'Shayaz 的作品' : 'Artwork by Shayaz'}</span>
+          </footer>
+        </article>
+      </div>
+    </dialog>
+  ))}
+</BaseLayout>
+
+<script define:vars={{ isZh, total: works.length }}>
+  const typeButtons = document.querySelectorAll('.type-filter');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  const emptyState = document.getElementById('empty-state');
+  const resultCount = document.getElementById('result-count');
+  let activeType = 'All';
+
+  function updateGallery() {
+    let visibleCount = 0;
+    galleryItems.forEach((item) => {
+      const typeMatches = activeType === 'All' || item.dataset.type === activeType;
+      const visible = typeMatches;
+      item.style.display = visible ? 'inline-block' : 'none';
+      if (visible) visibleCount++;
+    });
+    emptyState?.classList.toggle('hidden', visibleCount > 0);
+    if (resultCount) {
+      resultCount.textContent = isZh
+        ? `显示 ${visibleCount} / ${total} 件作品`
+        : `Showing ${visibleCount} of ${total} works`;
+    }
+  }
+
+  typeButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      typeButtons.forEach((item) => item.classList.remove('active'));
+      button.classList.add('active');
+      activeType = button.dataset.type || 'All';
+      updateGallery();
+    });
+  });
+
+  document.querySelectorAll('[data-work-open]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const dialog = document.getElementById(button.dataset.workOpen);
+      if (dialog instanceof HTMLDialogElement) dialog.showModal();
+    });
+  });
+
+  document.querySelectorAll('.work-dialog').forEach((dialog) => {
+    dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+</script>

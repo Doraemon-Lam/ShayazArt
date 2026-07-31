@@ -5,20 +5,24 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Dark gallery theme palette
-        'gallery-bg': '#0a0a0a',
-        'gallery-surface': '#111111',
-        'gallery-card': '#1a1a1a',
-        'gallery-border': '#2a2a2a',
-        'gallery-text': '#e0e0e0',
-        'gallery-text-muted': '#888888',
-        'gallery-accent': '#c9a84c',
-        'gallery-accent-hover': '#dbb85e',
-        'gallery-accent-dim': '#8a7a3c',
+        // Warm, bright studio palette
+        'gallery-bg': '#fffaf4',
+        'gallery-surface': '#fff0e8',
+        'gallery-card': '#ffffff',
+        'gallery-border': '#f2d8cf',
+        'gallery-text': '#513f43',
+        'gallery-text-muted': '#8c747a',
+        'gallery-accent': '#f48478',
+        'gallery-accent-hover': '#ee6e63',
+        'gallery-accent-dim': '#d88982',
+        'gallery-peach': '#ffc9a9',
+        'gallery-pink': '#ffd9e3',
+        'gallery-sky': '#bfe4ee',
+        'gallery-yellow': '#ffe7a6',
       },
       fontFamily: {
-        sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'],
-        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['Nunito', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+        display: ['"M PLUS Rounded 1c"', 'Noto Sans SC', 'system-ui', 'sans-serif'],
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-out',

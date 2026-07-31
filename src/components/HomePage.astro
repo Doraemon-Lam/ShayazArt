@@ -1,0 +1,125 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import en from '@i18n/en.json';
+import zh from '@i18n/zh.json';
+import { p } from '@utils/path';
+import { featuredWorks } from '@data/works';
+
+export interface Props { lang?: 'en' | 'zh'; }
+const { lang = 'en' } = Astro.props;
+const t = lang === 'zh' ? zh : en;
+const isZh = lang === 'zh';
+const route = (path: string) => p(isZh ? `/zh${path === '/' ? '' : path}` : path);
+const heroWork = featuredWorks[0];
+const sideWork = featuredWorks[1];
+const visibleWorks = featuredWorks.slice(0, 8);
+---
+
+<BaseLayout
+  title={t.site.title}
+  description={t.site.description}
+  lang={lang}
+  currentPath={isZh ? '/zh' : '/'}
+>
+  <section class="relative min-h-[92vh] pt-28 pb-20 md:pt-36 md:pb-28 flex items-center overflow-hidden">
+    <div class="absolute top-28 -left-12 w-52 h-52 rounded-full bg-gallery-pink/60 blur-3xl" aria-hidden="true"></div>
+    <div class="absolute bottom-16 right-0 w-64 h-64 rounded-full bg-gallery-sky/50 blur-3xl" aria-hidden="true"></div>
+    <div class="absolute top-32 right-[8%] text-gallery-accent/50 text-3xl rotate-12" aria-hidden="true">✦</div>
+    <div class="absolute bottom-28 left-[10%] text-gallery-peach text-4xl -rotate-12" aria-hidden="true">✿</div>
+
+    <div class="page-container relative w-full">
+      <div class="grid lg:grid-cols-[0.92fr_1.08fr] gap-12 lg:gap-16 items-center">
+        <div class="text-center lg:text-left animate-slide-up">
+          <span class="eyebrow">{t.home.hero_subtitle}</span>
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-[5.2rem] font-extrabold text-gallery-text mt-7 mb-6 leading-[1.06]">
+            {isZh ? <>把可爱的灵感<br/><span class="text-gallery-accent">画成小宇宙</span></> : <>Little worlds,<br/><span class="text-gallery-accent">drawn with joy.</span></>}
+          </h1>
+          <p class="text-gallery-text-muted text-lg md:text-xl max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed">
+            {t.home.hero_tagline}
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href={route('/gallery')} class="btn-accent w-full sm:w-auto">
+              {t.home.view_gallery} <span aria-hidden="true">→</span>
+            </a>
+            <a href={route('/about')} class="btn-outline w-full sm:w-auto">{t.home.learn_more}</a>
+          </div>
+          <div class="mt-10 flex items-center justify-center lg:justify-start gap-3 text-sm text-gallery-text-muted">
+            <span class="flex -space-x-2" aria-hidden="true">
+              <span class="w-8 h-8 rounded-full bg-gallery-pink border-2 border-white"></span>
+              <span class="w-8 h-8 rounded-full bg-gallery-yellow border-2 border-white"></span>
+              <span class="w-8 h-8 rounded-full bg-gallery-sky border-2 border-white"></span>
+            </span>
+            <span>{isZh ? '40+ 件插画与角色作品' : '40+ illustrations & character pieces'}</span>
+          </div>
+        </div>
+
+        <div class="relative max-w-2xl mx-auto w-full">
+          <div class="absolute -inset-5 md:-inset-8 bg-white/55 rounded-[3rem] rotate-2 border border-white shadow-sm" aria-hidden="true"></div>
+          <div class="relative grid grid-cols-[1fr_.54fr] gap-4 items-end">
+            <figure class="relative bg-white p-3 md:p-4 pb-12 md:pb-14 rounded-[2.25rem] shadow-[0_24px_60px_rgba(104,75,75,0.16)] -rotate-2">
+              <img src={p(heroWork.image)} alt={isZh ? heroWork.titleZh : heroWork.title} class="w-full aspect-[3/4] object-cover rounded-[1.6rem]" fetchpriority="high" />
+              <figcaption class="absolute bottom-4 left-0 right-0 text-center font-display font-bold text-gallery-text">
+                {isZh ? heroWork.titleZh : heroWork.title} <span class="text-gallery-accent">♡</span>
+              </figcaption>
+            </figure>
+            <figure class="relative bg-white p-2.5 pb-10 rounded-[1.7rem] shadow-[0_18px_45px_rgba(104,75,75,0.14)] rotate-3 mb-8">
+              <img src={p(sideWork.image)} alt={isZh ? sideWork.titleZh : sideWork.title} class="w-full aspect-[3/4] object-cover rounded-[1.2rem]" />
+              <figcaption class="absolute bottom-3 left-0 right-0 text-center text-xs font-bold text-gallery-text">
+                {isZh ? sideWork.titleZh : sideWork.title}
+              </figcaption>
+            </figure>
+          </div>
+          <span class="absolute -top-8 -right-2 md:right-3 px-4 py-2 bg-gallery-yellow rounded-full text-sm font-extrabold text-gallery-text rotate-6 shadow-sm">
+            {isZh ? '今天也要开心画画！' : 'made with happy colors!'}
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 md:py-28 relative">
+    <div class="page-container">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-12">
+        <div>
+          <span class="eyebrow">{isZh ? '精选收藏' : 'Selected collection'}</span>
+          <h2 class="section-title mt-5">{t.home.featured_works}</h2>
+          <p class="text-gallery-text-muted">{isZh ? '从柔软日常到闪闪发光的幻想。' : 'From soft everyday moments to sparkling daydreams.'}</p>
+        </div>
+        <a href={route('/gallery')} class="btn-outline self-start md:self-auto">{t.home.view_gallery} →</a>
+      </div>
+
+      <div class="gallery-grid">
+        {visibleWorks.map((work, index) => (
+          <a href={route('/gallery')} class:list={['gallery-card group', index === 0 && 'sm:col-span-2 lg:col-span-2']}>
+            <div class:list={['overflow-hidden bg-gallery-surface', index === 0 ? 'aspect-[4/3]' : 'aspect-[3/4]']}>
+              <img src={p(work.image)} alt={isZh ? work.titleZh : work.title} loading={index < 2 ? 'eager' : 'lazy'} />
+            </div>
+            <div class="gallery-card-overlay">
+              <div class="gallery-card-info">
+                <h3 class="text-white font-bold">{isZh ? work.titleZh : work.title}</h3>
+                <p class="text-white/75 text-xs mt-1">
+                  {isZh ? work.typeZh : work.type}
+                </p>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 md:py-28">
+    <div class="page-container">
+      <div class="relative overflow-hidden max-w-5xl mx-auto rounded-[2.5rem] bg-gallery-surface border border-gallery-border p-8 md:p-14 text-center shadow-[0_18px_50px_rgba(104,75,75,0.08)]">
+        <span class="absolute top-7 left-8 text-gallery-accent/45 text-3xl" aria-hidden="true">✦</span>
+        <span class="absolute bottom-7 right-9 text-gallery-peach text-4xl" aria-hidden="true">✿</span>
+        <span class="eyebrow">{t.home.about_me}</span>
+        <h2 class="font-display text-3xl md:text-5xl font-extrabold text-gallery-text mt-6 mb-5">
+          {isZh ? '欢迎来到我的创作小角落' : 'Welcome to my cozy art corner'}
+        </h2>
+        <p class="text-gallery-text-muted text-base md:text-lg max-w-2xl mx-auto leading-relaxed">{t.home.about_brief}</p>
+        <a href={route('/about')} class="btn-accent mt-8">{t.home.learn_more} →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
